@@ -4,7 +4,7 @@
 
 I used SQL to find and score 2,176 close pit-stop battles across 316 Formula 1 races (2011 to 2026), then turned the findings into a product idea for newer fans.
 
-**Tools:** SQL (DuckDB), CTEs, window functions, Python (charts)
+**Tools:** SQL (DuckDB), CTEs, window functions. Charts made with Claude.
 
 ## Key findings
 
