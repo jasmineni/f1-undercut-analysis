@@ -1,6 +1,7 @@
 -- sql/03_undercut.sql
 -- Phase 3: undercut vs overcut battles, 2011 onward.
 -- Builds the temp table `outcomes`: one row per battle.
+-- Run 02_pit_loss.sql first: the last two queries use its pit_loss table.
 
 CREATE OR REPLACE TEMP TABLE outcomes AS
 WITH running AS (
@@ -76,6 +77,19 @@ SELECT strategy, COUNT(*) AS attempts, AVG(success) AS success_rate
 FROM outcomes
 GROUP BY strategy;
 
+-- Success by gap before the stops (one row per strategy and gap bucket)
+SELECT strategy,
+       CASE
+           WHEN gap_ms <= 1000 THEN '0-1 s'
+           WHEN gap_ms <= 2000 THEN '1-2 s'
+           ELSE '2-3 s'
+       END AS gap_bucket,
+       COUNT(*)     AS attempts,
+       AVG(success) AS success_rate
+FROM outcomes
+GROUP BY strategy, gap_bucket
+ORDER BY strategy, gap_bucket;
+
 -- Success by era (one row per strategy and era)
 SELECT o.strategy,
        CASE
@@ -90,6 +104,7 @@ JOIN races ra ON o.raceId = ra.raceId
 GROUP BY o.strategy, era
 ORDER BY o.strategy, era;
 
+-- Undercut success by circuit (at least 15 attempts)
 CREATE OR REPLACE TEMP TABLE circuit_rates AS
 SELECT c.circuitId    AS circuit_id,
        c.name         AS circuit,
@@ -107,6 +122,7 @@ FROM circuit_rates r
 JOIN pit_loss p ON r.circuit_id = p.circuit_id
 ORDER BY r.success_rate DESC;
 
+-- Does a more expensive stop go with fewer successful undercuts?
 SELECT CORR(p.pit_loss_s, r.success_rate) AS correlation,
        COUNT(*) AS circuits
 FROM circuit_rates r

@@ -1,3 +1,4 @@
 data/
 *.duckdb
 *.duckdb.wal
+*.db

@@ -34,7 +34,7 @@ ORDER BY median_lane_s;
 --   * 12,330 analysed. Loss < 0 (20 stops) or > 60 s (2,148 stops, 17%) excluded as
 --     safety-car / red-flag / wet-race distortion. 10,162 stops kept.
 --   * Excluding stops by their outcome biases the figure toward green-flag racing,
---     which is the intent: Phase 3 also drops safety-car battles.
+--     which is the intent. Phase 3 does not drop safety-car battles (see README limits).
 --
 -- Caveats
 --   * About half of all stops are removed at Jeddah, Mugello and Baku; treat those with caution.

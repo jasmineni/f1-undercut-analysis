@@ -1,7 +1,8 @@
 -- 00_load_data.sql
 -- Loads the RaceData CSVs into DuckDB, then keeps only 2011+ races that were run.
 -- Run from the repo root (paths are relative):
---   duckdb f1.duckdb < sql/00_load_data.sql
+--   duckdb f1.duckdb
+--   .read sql/00_load_data.sql
 
 -- 1. Raw tables (kept untouched; `\N` marks missing values in the CSVs)
 CREATE OR REPLACE TABLE races_raw     AS SELECT * FROM read_csv('data/races.csv',     nullstr='\N');
@@ -11,6 +12,7 @@ CREATE OR REPLACE TABLE results_raw   AS SELECT * FROM read_csv('data/results.cs
 CREATE OR REPLACE TABLE status        AS SELECT * FROM read_csv('data/status.csv',    nullstr='\N');
 CREATE OR REPLACE TABLE lap_times_raw AS SELECT * FROM read_csv('data/lap_times.csv', nullstr='\N');
 CREATE OR REPLACE TABLE pit_stops_raw AS SELECT * FROM read_csv('data/pit_stops.csv', nullstr='\N');
+CREATE OR REPLACE TABLE safety_cars_raw AS SELECT * FROM read_csv('data/safety_cars.csv', types={'Retreated': 'VARCHAR'});
 
 -- 2. Analysis tables: 2011 onward, races that were actually run
 --    (races first; the others filter through it because they have no year column)
