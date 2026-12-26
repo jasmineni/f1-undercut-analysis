@@ -87,6 +87,12 @@ The card won't claim to predict results. A disclaimer will explain that car perf
 
 The card is cheap to run but should make a noticeable difference. Before launch, I'll check the current return rate and user numbers to confirm the test can detect 3 points.
 
+### Spot-checks
+I checked three battles against official and published race information. All three matched.
+- 2021 British GP, Norris vs Bottas (overcut)
+- 2025 Bahrain GP, Ocon vs Doohan (undercut worked)
+- 2025 Bahrain GP, Norris vs Russell (undercut failed)
+
 ## Limits
 
 - No tyre data is used.
@@ -94,6 +100,7 @@ The card is cheap to run but should make a noticeable difference. Before launch,
 - Slow stops and penalties are not separated out. (At the 2021 British Grand Prix, a slow McLaren stop let Bottas pass Norris, which counts here as a successful overcut.)
 - The two strategies are different situations, so the rates do not show that pitting first causes the gain.
 - Small samples at some circuits; some tracks changed layout.
+- Wet races are not filtered out, so some stops counted as undercuts or overcuts were actually weather-driven tyre changes.
 
 ## Repo map
 
